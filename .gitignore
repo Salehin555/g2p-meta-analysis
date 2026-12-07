@@ -1,0 +1,6 @@
+analysis/data/
+__pycache__/
+*.pyc
+validation/_ai_reference.csv
+validation/results/
+.Rhistory

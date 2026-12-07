@@ -1,0 +1,193 @@
+id,doi,oa_journal,oa_source_id,oa_year,oa_is_oa,oa_cited_by,oa_type,oa_country_first,src_2yr_mean_citedness,src_h_index,src_publisher
+P001,10.1038/s41598-024-57234-4,Scientific Reports,S196734849,2024,True,29,article,BR,6.62,492,Nature Portfolio
+P002,10.1186/s12711-020-00531-z,Genetics Selection Evolution,S184365670,2020,True,274,article,US,5.63,138,BioMed Central
+P003,10.1016/j.psj.2024.104489,Poultry Science,S133896805,2024,True,34,article,CN,5.43,263,Elsevier BV
+P004,10.3390/ani15081172,Animals,S4210168508,2025,True,13,article,CN,4.44,170,Multidisciplinary Digital Publishing Institute
+P005,10.1186/s40104-022-00708-0,Journal of Animal Science and Biotechnology/Journal of animal science and biotechnology,S2764950793,2022,True,91,article,CN,9.53,116,BioMed Central
+P006,10.1016/j.xplc.2025.101416,Plant Communications,S4210223803,2025,True,13,article,CN,11.79,85,Elsevier BV
+P007,10.1016/j.xplc.2024.100975,Plant Communications,S4210223803,2024,True,76,article,CN,11.79,85,Elsevier BV
+P008,10.1093/bib/bbaf191,Briefings in Bioinformatics,S91767247,2025,True,28,article,CN,9.24,221,Oxford University Press
+P009,10.3389/fpls.2020.593897,Frontiers in Plant Science,S2493613807,2020,True,50,article,CL,7.11,362,Frontiers Media
+P010,10.3389/fgene.2021.600040,Frontiers in Genetics,S2597340651,2021,True,127,article,CN,3.52,193,Frontiers Media
+P011,10.1534/g3.118.200998,G3 Genes Genomes Genetics,S109822313,2019,True,160,article,,3.11,128,Genetics Society of America
+P012,10.1186/s12711-025-01015-8,Genetics Selection Evolution,S184365670,2026,True,1,article,CN,5.63,138,BioMed Central
+P013,10.1093/bib/bbae683,Briefings in Bioinformatics,S91767247,2024,True,20,article,CN;IE,9.24,221,Oxford University Press
+P014,10.1186/s40104-024-01044-1,Journal of Animal Science and Biotechnology/Journal of animal science and biotechnology,S2764950793,2024,True,16,article,CN,9.53,116,BioMed Central
+P015,10.3389/fgene.2020.561497,Frontiers in Genetics,S2597340651,2020,True,70,article,DE,3.52,193,Frontiers Media
+P016,10.3390/genes13081494,Genes,S194631498,2022,True,12,article,MX,4.15,161,Multidisciplinary Digital Publishing Institute
+P017,10.12688/f1000research.122437.2,F1000Research,S4210239046,2022,True,26,article,NL;PK,1.9,178,Faculty of 1000
+P018,10.3389/fgene.2025.1618891,Frontiers in Genetics,S2597340651,2025,True,6,article,US,3.52,193,Frontiers Media
+P019,10.3389/fpls.2024.1398903,Frontiers in Plant Science,S2493613807,2024,True,29,article,AU,7.11,362,Frontiers Media
+P020,10.3389/fpls.2020.613325,Frontiers in Plant Science,S2493613807,2021,True,173,article,US,7.11,362,Frontiers Media
+P021,10.3389/fpls.2026.1740337,Frontiers in Plant Science,S2493613807,2026,True,5,article,US,7.11,362,Frontiers Media
+P022,10.3389/fpls.2024.1410596,Frontiers in Plant Science,S2493613807,2024,True,11,article,CN,7.11,362,Frontiers Media
+P023,10.1534/g3.112.003665,G3 Genes Genomes Genetics,S109822313,2012,True,279,article,MX,3.11,128,Genetics Society of America
+P024,10.3389/fgene.2020.598318,Frontiers in Genetics,S2597340651,2020,True,68,article,CN,3.52,193,Frontiers Media
+P025,10.1186/s12711-025-00957-3,Genetics Selection Evolution,S184365670,2025,True,24,article,CN,5.63,138,BioMed Central
+P026,10.1093/g3journal/jkaf314,G3 Genes Genomes Genetics,S109822313,2025,True,6,article,US,3.11,128,Genetics Society of America
+P027,10.3389/fgene.2021.611506,Frontiers in Genetics,S2597340651,2021,True,93,article,ES,3.52,193,Frontiers Media
+P028,10.3389/fpls.2022.800161,Frontiers in Plant Science,S2493613807,2022,True,13,article,DE,7.11,362,Frontiers Media
+P029,10.1534/g3.118.200728,G3 Genes Genomes Genetics,S109822313,2018,True,220,article,,3.11,128,Genetics Society of America
+P030,10.1093/g3journal/jkad045,G3 Genes Genomes Genetics,S109822313,2023,True,52,article,MX,3.11,128,Genetics Society of America
+P031,10.3389/fpls.2024.1324090,Frontiers in Plant Science,S2493613807,2024,True,58,article,MX,7.11,362,Frontiers Media
+P032,10.1002/tpg2.70277,The Plant Genome,S84695101,2026,True,1,article,SA,5.32,98,Crop Science Society of America
+P033,10.1002/tpg2.20390,The Plant Genome,S84695101,2023,True,22,article,AU,5.32,98,Crop Science Society of America
+P034,10.1093/g3journal/jkaf150,G3 Genes Genomes Genetics,S109822313,2025,True,5,article,IN,3.11,128,Genetics Society of America
+P035,10.1093/g3journal/jkad109,G3 Genes Genomes Genetics,S109822313,2023,True,9,article,US,3.11,128,Genetics Society of America
+P036,10.3389/fpls.2017.00550,Frontiers in Plant Science,S2493613807,2017,True,225,article,IN,7.11,362,Frontiers Media
+P037,10.3390/ani16203284,Animals,S4210168508,2026,True,0,article,CN,4.44,170,Multidisciplinary Digital Publishing Institute
+P038,10.1186/s13007-024-01250-y,Plant Methods,S184470774,2024,True,23,article,ES,6.82,144,BioMed Central
+P039,10.3390/ani14203014,Animals,S4210168508,2024,True,23,article,US,4.44,170,Multidisciplinary Digital Publishing Institute
+P040,10.1038/hdy.2013.144,Heredity,S99462834,2014,True,91,article,AR,3.41,219,Springer Nature
+P041,10.1093/hr/uhac225,Horticulture Research,S2764753230,2022,True,46,article,CN;US,9.36,126,Oxford University Press
+P042,10.3390/genes17030315,Genes,S194631498,2026,True,1,article,CN,4.15,161,Multidisciplinary Digital Publishing Institute
+P043,10.3390/biology10070689,Biology,S153489431,2021,True,79,article,US,5.86,153,Multidisciplinary Digital Publishing Institute
+P044,10.3389/fgene.2022.831020,Frontiers in Genetics,S2597340651,2022,True,54,article,US,3.52,193,Frontiers Media
+P045,10.3390/ani15040525,Animals,S4210168508,2025,True,8,article,CN,4.44,170,Multidisciplinary Digital Publishing Institute
+P046,10.1186/s12711-024-00903-9,Genetics Selection Evolution,S184365670,2024,True,13,article,IT,5.63,138,BioMed Central
+P047,10.1186/s12870-024-04934-8,BMC Plant Biology,S6444338,2024,True,17,article,KR,6.66,210,BioMed Central
+P048,10.3389/fgene.2020.00025,Frontiers in Genetics,S2597340651,2020,True,49,article,SE,3.52,193,Frontiers Media
+P049,10.1002/tpg2.70052,The Plant Genome,S84695101,2025,True,13,article,US,5.32,98,Crop Science Society of America
+P050,10.3389/fpls.2024.1393965,Frontiers in Plant Science,S2493613807,2024,True,13,article,FR,7.11,362,Frontiers Media
+P051,10.3389/fpls.2021.761402,Frontiers in Plant Science,S2493613807,2021,True,53,article,CA,7.11,362,Frontiers Media
+P052,10.3390/plants10030558,Plants,S4210230202,2021,True,27,article,TR,6.51,203,Multidisciplinary Digital Publishing Institute
+P053,10.3389/fgene.2019.01168,Frontiers in Genetics,S2597340651,2019,True,104,article,IN;KE;MX,3.52,193,Frontiers Media
+P054,10.3389/fgene.2025.1568705,Frontiers in Genetics,S2597340651,2025,True,38,article,MX,3.52,193,Frontiers Media
+P055,10.3390/biology11111647,Biology,S153489431,2022,True,37,article,CN,5.86,153,Multidisciplinary Digital Publishing Institute
+P056,10.1371/journal.pone.0050604,PLoS ONE,S202381698,2012,True,24,article,US,4.41,659,Public Library of Science
+P057,10.3389/fpls.2024.1373318,Frontiers in Plant Science,S2493613807,2024,True,30,article,BR;US,7.11,362,Frontiers Media
+P058,10.1186/s12711-018-0439-1,Genetics Selection Evolution,S184365670,2018,True,60,article,SE,5.63,138,BioMed Central
+P059,10.3389/fpls.2022.845524,Frontiers in Plant Science,S2493613807,2022,True,21,article,BR,7.11,362,Frontiers Media
+P060,10.1186/s12711-025-00987-x,Genetics Selection Evolution,S184365670,2025,True,13,article,NZ,5.63,138,BioMed Central
+P061,10.1007/s00122-012-1868-9,Theoretical and Applied Genetics,S96685181,2012,True,241,article,MX,4.81,291,Springer Science+Business Media
+P062,10.1534/g3.119.400493,G3 Genes Genomes Genetics,S109822313,2019,True,120,article,MX,3.11,128,Genetics Society of America
+P063,10.1186/1297-9686-43-7,Genetics Selection Evolution,S184365670,2011,True,195,article,ES,5.63,138,BioMed Central
+P064,10.1007/s00122-026-05387-3,Theoretical and Applied Genetics,S96685181,2026,True,0,article,BR,4.81,291,Springer Science+Business Media
+P065,10.1371/journal.pone.0128570,PLoS ONE,S202381698,2015,True,96,article,JP,4.41,659,Public Library of Science
+P066,10.1186/s12870-026-08258-7,BMC Plant Biology,S6444338,2026,True,6,article,KR,6.66,210,BioMed Central
+P067,10.1002/tpg2.20214,The Plant Genome,S84695101,2022,True,14,article,MX,5.32,98,Crop Science Society of America
+P068,10.1186/s12863-023-01179-6,BMC Genomic Data,S155074040,2023,True,15,article,US,3.31,30,BioMed Central
+P069,10.1186/s12870-026-08650-3,BMC Plant Biology,S6444338,2026,True,3,article,UG,6.66,210,BioMed Central
+P070,10.1186/s12711-024-00915-5,Genetics Selection Evolution,S184365670,2024,True,7,article,CN,5.63,138,BioMed Central
+P071,10.1093/g3journal/jkae216,G3 Genes Genomes Genetics,S109822313,2024,True,19,article,FI,3.11,128,Genetics Society of America
+P072,10.3390/genes13122247,Genes,S194631498,2022,True,27,article,CN,4.15,161,Multidisciplinary Digital Publishing Institute
+P073,10.5713/ab.23.0264,Animal Bioscience,S4210214709,2024,True,4,article,KR,4.0,46,Asian-Australasian Association of Animal Production Societies
+P074,10.3390/genes14051003,Genes,S194631498,2023,True,20,article,MX,4.15,161,Multidisciplinary Digital Publishing Institute
+P075,10.3168/jds.2011-5019,Journal of Dairy Science,S28349394,2012,True,764,article,DE,5.67,387,Elsevier BV
+P076,10.3168/jds.2013-6916,Journal of Dairy Science,S28349394,2014,True,96,article,US,5.67,387,Elsevier BV
+P077,10.3168/jds.2014-7924,Journal of Dairy Science,S28349394,2014,True,144,article,,5.67,387,Elsevier BV
+P078,10.3168/jds.2023-24082,Journal of Dairy Science,S28349394,2024,True,33,article,US,5.67,387,Elsevier BV
+P079,10.3168/jds.2024-26057,Journal of Dairy Science,S28349394,2025,True,16,article,FR,5.67,387,Elsevier BV
+P080,10.3382/ps/pey604,Poultry Science,S133896805,2019,True,29,article,CN,5.43,263,Elsevier BV
+P081,10.1016/j.aquaculture.2024.741491,Aquaculture,S104261359,2024,True,18,article,JP,5.19,312,Elsevier BV
+P082,10.1016/j.aquaculture.2025.743006,Aquaculture,S104261359,2025,True,2,article,NO,5.19,312,Elsevier BV
+P083,10.1016/j.indcrop.2024.119151,Industrial Crops and Products,S178362034,2024,True,20,article,CL,7.2,247,Elsevier BV
+P084,10.1016/j.molp.2022.11.004,Molecular Plant,S150334665,2022,True,330,article,CN,18.56,245,Elsevier BV
+P085,10.1016/j.molp.2024.03.007,Molecular Plant,S150334665,2024,True,450,review,SE,18.56,245,Elsevier BV
+P086,10.1017/S1751731112000742,animal,S66388299,2012,True,360,article,DK,5.18,172,Elsevier BV
+P087,10.1017/S1751731113001389,animal,S66388299,2013,True,47,article,US,5.18,172,Elsevier BV
+P088,10.1016/j.animal.2026.101827,animal,S66388299,2026,True,1,article,CN,5.18,172,Elsevier BV
+P089,10.1016/j.inpa.2026.05.013,Information Processing in Agriculture,S2898269329,2026,True,0,article,CN,12.27,88,Elsevier BV
+P090,10.1016/j.aqrep.2021.100660,Aquaculture Reports,S2764883586,2021,True,74,article,SE,4.59,80,Elsevier BV
+P091,10.1016/j.aqrep.2024.102132,Aquaculture Reports,S2764883586,2024,True,15,article,KR,4.59,80,Elsevier BV
+P092,10.1016/j.mlwa.2025.100747,Machine Learning with Applications,S4210201048,2025,True,5,article,CN,14.14,75,Elsevier BV
+P093,10.1016/j.atech.2025.101138,Smart Agricultural Technology,S4210238883,2025,True,5,article,CN,12.42,85,Elsevier BV
+P094,10.1016/j.cropd.2025.100118,Crop Design,S4220650990,2025,True,9,article,CN,7.07,19,Elsevier BV
+P095,10.1186/s12711-026-01055-8,Genetics Selection Evolution,S184365670,2026,True,0,article,CN,5.63,138,BioMed Central
+P096,10.3390/genes15060690,Genes,S194631498,2024,True,19,article,CN,4.15,161,Multidisciplinary Digital Publishing Institute
+P097,10.1038/s41598-024-51792-3,Scientific Reports,S196734849,2024,True,64,article,BR,6.62,492,Nature Portfolio
+P098,10.3390/genes16040411,Genes,S194631498,2025,True,6,article,CN,4.15,161,Multidisciplinary Digital Publishing Institute
+P099,10.3389/fpls.2018.01878,Frontiers in Plant Science,S2493613807,2018,True,44,article,,7.11,362,Frontiers Media
+P100,10.1534/g3.113.008227,G3 Genes Genomes Genetics,S109822313,2013,True,316,article,MX,3.11,128,Genetics Society of America
+P101,10.1007/s00122-024-04813-8,Theoretical and Applied Genetics,S96685181,2025,True,6,article,US,4.81,291,Springer Science+Business Media
+P102,10.3390/genes11111270,Genes,S194631498,2020,True,59,article,US,4.15,161,Multidisciplinary Digital Publishing Institute
+P103,10.3389/fpls.2023.1178902,Frontiers in Plant Science,S2493613807,2023,True,16,article,DE,7.11,362,Frontiers Media
+P104,10.3389/fpls.2019.01353,Frontiers in Plant Science,S2493613807,2019,True,51,article,BR,7.11,362,Frontiers Media
+P105,10.1186/s12711-023-00825-y,Genetics Selection Evolution,S184365670,2023,True,35,article,KR,5.63,138,BioMed Central
+P106,10.1093/g3journal/jkag127,G3 Genes Genomes Genetics,S109822313,2026,True,0,article,DE,3.11,128,Genetics Society of America
+P107,10.1186/s12859-026-06443-x,BMC Bioinformatics,S19032547,2026,True,1,article,CN,6.97,330,BioMed Central
+P108,10.1002/tpg2.20118,The Plant Genome,S84695101,2021,True,31,article,MX,5.32,98,Crop Science Society of America
+P109,10.3390/genes13122282,Genes,S194631498,2022,True,7,article,MX,4.15,161,Multidisciplinary Digital Publishing Institute
+P110,10.3389/fpls.2023.1153040,Frontiers in Plant Science,S2493613807,2023,True,45,article,CL,7.11,362,Frontiers Media
+P111,10.3389/fpls.2023.1217589,Frontiers in Plant Science,S2493613807,2023,True,49,article,DE,7.11,362,Frontiers Media
+P112,10.3390/ani11072066,Animals,S4210168508,2021,True,38,article,KR,4.44,170,Multidisciplinary Digital Publishing Institute
+P113,10.1371/journal.pone.0224920,PLoS ONE,S202381698,2019,True,65,article,BR,4.41,659,Public Library of Science
+P114,10.1534/g3.118.200140,G3 Genes Genomes Genetics,S109822313,2018,True,49,article,AU,3.11,128,Genetics Society of America
+P115,10.3389/fpls.2019.01311,Frontiers in Plant Science,S2493613807,2019,True,93,article,MX,7.11,362,Frontiers Media
+P116,10.3389/fpls.2020.00025,Frontiers in Plant Science,S2493613807,2020,True,181,article,ES,7.11,362,Frontiers Media
+P117,10.1186/s12864-015-2212-y,BMC Genomics,S28614077,2015,True,186,article,IT,4.58,279,BioMed Central
+P118,10.1371/journal.pone.0156744,PLoS ONE,S202381698,2016,True,893,article,US,4.41,659,Public Library of Science
+P119,10.1002/tpg2.20263,The Plant Genome,S84695101,2022,True,16,article,US,5.32,98,Crop Science Society of America
+P120,10.1186/s13007-025-01434-0,Plant Methods,S184470774,2025,True,8,article,BE,6.82,144,BioMed Central
+P121,10.3389/fpls.2026.1694707,Frontiers in Plant Science,S2493613807,2026,True,4,article,DE,7.11,362,Frontiers Media
+P122,10.1093/g3journal/jkab406,G3 Genes Genomes Genetics,S109822313,2021,True,17,article,MX,3.11,128,Genetics Society of America
+P123,10.1186/s40104-026-01476-x,Journal of Animal Science and Biotechnology/Journal of animal science and biotechnology,S2764950793,2026,True,0,article,GB,9.53,116,BioMed Central
+P124,10.1007/s00122-021-03822-1,Theoretical and Applied Genetics,S96685181,2021,True,79,article,AU,4.81,291,Springer Science+Business Media
+P125,10.1186/s13007-026-01545-2,Plant Methods,S184470774,2026,True,0,article,DE,6.82,144,BioMed Central
+P126,10.3389/fgene.2023.1108416,Frontiers in Genetics,S2597340651,2023,True,15,article,IL;US,3.52,193,Frontiers Media
+P127,10.1534/g3.117.042341,G3 Genes Genomes Genetics,S109822313,2017,True,133,article,BR,3.11,128,Genetics Society of America
+P128,10.1002/tpg2.20545,The Plant Genome,S84695101,2024,True,13,article,US,5.32,98,Crop Science Society of America
+P129,10.1007/s00425-025-04843-6,Planta,S193523036,2025,True,4,article,CN,5.43,286,Springer Science+Business Media
+P130,10.1534/genetics.115.177907,Genetics,S65932378,2015,True,312,article,DE,8.3,447,Oxford University Press
+P131,10.1534/g3.116.035584,G3 Genes Genomes Genetics,S109822313,2017,True,207,article,MX,3.11,128,Genetics Society of America
+P132,10.3389/fpls.2024.1293307,Frontiers in Plant Science,S2493613807,2024,True,18,article,BR;US,7.11,362,Frontiers Media
+P133,10.1186/s12711-025-00997-9,Genetics Selection Evolution,S184365670,2025,True,6,article,CN,5.63,138,BioMed Central
+P134,10.1002/tpg2.70223,The Plant Genome,S84695101,2026,True,0,article,JP,5.32,98,Crop Science Society of America
+P135,10.3389/fgene.2021.798840,Frontiers in Genetics,S2597340651,2021,True,18,article,MX,3.52,193,Frontiers Media
+P136,10.1371/journal.pone.0353481,PLoS ONE,S202381698,2026,True,0,article,US,4.41,659,Public Library of Science
+P137,10.1007/s00122-026-05371-x,Theoretical and Applied Genetics,S96685181,2026,True,0,article,NO,4.81,291,Springer Science+Business Media
+P138,10.1007/s00122-020-03651-8,Theoretical and Applied Genetics,S96685181,2020,True,87,article,DE,4.81,291,Springer Science+Business Media
+P139,10.1093/bib/bbag437,Briefings in Bioinformatics,S91767247,2026,True,0,article,CN,9.24,221,Oxford University Press
+P140,10.3389/fgene.2022.920689,Frontiers in Genetics,S2597340651,2022,True,31,article,MX,3.52,193,Frontiers Media
+P141,10.3389/fpls.2024.1480902,Frontiers in Plant Science,S2493613807,2024,True,5,article,CN;SE,7.11,362,Frontiers Media
+P142,10.3390/genes13122279,Genes,S194631498,2022,True,9,article,ID,4.15,161,Multidisciplinary Digital Publishing Institute
+P143,10.1093/g3journal/jkad052,G3 Genes Genomes Genetics,S109822313,2023,True,10,article,US,3.11,128,Genetics Society of America
+P144,10.3390/ani15172485,Animals,S4210168508,2025,True,2,article,CN,4.44,170,Multidisciplinary Digital Publishing Institute
+P145,10.1186/s40104-026-01384-0,Journal of Animal Science and Biotechnology/Journal of animal science and biotechnology,S2764950793,2026,True,0,article,CN,9.53,116,BioMed Central
+P146,10.1371/journal.pone.0240948,PLoS ONE,S202381698,2021,True,9,article,US,4.41,659,Public Library of Science
+P147,10.1111/tpj.17164,The Plant Journal,S67862205,2024,True,16,article,CA,6.34,428,Wiley
+P148,10.3390/genes11091062,Genes,S194631498,2020,True,11,article,KR,4.15,161,Multidisciplinary Digital Publishing Institute
+P149,10.3389/fgene.2022.966775,Frontiers in Genetics,S2597340651,2022,True,23,article,MX,3.52,193,Frontiers Media
+P150,10.1007/s00122-026-05171-3,Theoretical and Applied Genetics,S96685181,2026,True,4,article,FR;JP,4.81,291,Springer Science+Business Media
+P151,10.1534/g3.117.300454,G3 Genes Genomes Genetics,S109822313,2018,True,54,article,MX,3.11,128,Genetics Society of America
+P152,10.1186/s12864-025-12129-0,BMC Genomics,S28614077,2025,True,6,article,CH,4.58,279,BioMed Central
+P153,10.1093/genetics/iyag204,Genetics,S65932378,2026,True,2,article,NL,8.3,447,Oxford University Press
+P154,10.1534/g3.119.400498,G3 Genes Genomes Genetics,S109822313,2019,True,310,article,,3.11,128,Genetics Society of America
+P155,10.1186/s12711-014-0075-3,Genetics Selection Evolution,S184365670,2014,True,10,article,NL,5.63,138,BioMed Central
+P156,10.3390/biology14111622,Biology,S153489431,2025,True,6,article,CN,5.86,153,Multidisciplinary Digital Publishing Institute
+P157,10.1016/j.psj.2025.104812,Poultry Science,S133896805,2025,True,9,article,CN,5.43,263,Elsevier BV
+P158,10.3168/jdsc.2024-0714,JDS Communications,S4210239985,2025,True,1,article,FR,2.49,29,Elsevier BV
+P159,10.3389/fgene.2020.567818,Frontiers in Genetics,S2597340651,2020,True,21,article,FR,3.52,193,Frontiers Media
+P160,10.1371/journal.pone.0093424,PLoS ONE,S202381698,2014,True,26,article,ES,4.41,659,Public Library of Science
+P161,10.1186/s12711-017-0290-9,Genetics Selection Evolution,S184365670,2017,True,46,article,IR,5.63,138,BioMed Central
+P162,10.1186/s12711-016-0279-9,Genetics Selection Evolution,S184365670,2017,True,53,article,US,5.63,138,BioMed Central
+P163,10.1186/s40104-022-00756-6,Journal of Animal Science and Biotechnology/Journal of animal science and biotechnology,S2764950793,2022,True,19,article,CN,9.53,116,BioMed Central
+P164,10.3390/ani14010027,Animals,S4210168508,2023,True,20,article,KR,4.44,170,Multidisciplinary Digital Publishing Institute
+P165,10.1038/s41598-026-62518-y,Scientific Reports,S196734849,2026,True,0,article,TR,6.62,492,Nature Portfolio
+P166,10.3389/fgene.2016.00096,Frontiers in Genetics,S2597340651,2016,True,131,article,US,3.52,193,Frontiers Media
+P167,10.3390/ani13040722,Animals,S4210168508,2023,True,13,article,CN,4.44,170,Multidisciplinary Digital Publishing Institute
+P168,10.1186/1471-2164-15-109,BMC Genomics,S28614077,2014,True,53,article,US,4.58,279,BioMed Central
+P169,10.1093/g3journal/jkab206,G3 Genes Genomes Genetics,S109822313,2021,True,25,article,CN,3.11,128,Genetics Society of America
+P170,10.1186/s12711-021-00629-y,Genetics Selection Evolution,S184365670,2021,True,52,article,NO,5.63,138,BioMed Central
+P171,10.1371/journal.pone.0223352,PLoS ONE,S202381698,2019,True,44,article,IR,4.41,659,Public Library of Science
+P172,10.1534/g3.117.300499,G3 Genes Genomes Genetics,S109822313,2018,True,124,article,BR;CL,3.11,128,Genetics Society of America
+P173,10.1186/s12711-016-0283-0,Genetics Selection Evolution,S184365670,2017,True,88,article,IR,5.63,138,BioMed Central
+P174,10.1111/pbr.13235,Plant Breeding,S192387442,2024,True,10,article,DE,2.3,118,Wiley
+P175,10.1109/ACCESS.2022.3171341,IEEE Access,S2485537415,2022,True,11,article,CN,8.5,436,Institute of Electrical and Electronics Engineers
+P176,10.3835/plantgenome2011.08.0024,The Plant Genome,S84695101,2011,True,2427,article,US,5.32,98,Crop Science Society of America
+P177,10.3835/plantgenome2012.07.0017,The Plant Genome,S84695101,2012,True,150,article,AR,5.32,98,Crop Science Society of America
+P178,10.3835/plantgenome2012.02.0001,The Plant Genome,S84695101,2012,True,318,article,US,5.32,98,Crop Science Society of America
+P179,10.3835/plantgenome2015.01.0003,The Plant Genome,S84695101,2015,True,164,article,US,5.32,98,Crop Science Society of America
+P180,10.3835/plantgenome2016.03.0024,The Plant Genome,S84695101,2016,True,215,article,MX,5.32,98,Crop Science Society of America
+P181,10.3835/plantgenome2016.07.0072,The Plant Genome,S84695101,2017,True,82,article,IT,5.32,98,Crop Science Society of America
+P182,10.3835/plantgenome2016.08.0082,The Plant Genome,S84695101,2017,True,82,article,US,5.32,98,Crop Science Society of America
+P183,10.1002/tpg2.20119,The Plant Genome,S84695101,2021,True,177,article,US,5.32,98,Crop Science Society of America
+P184,10.1111/tpj.16790,The Plant Journal,S67862205,2024,True,8,article,CN,6.34,428,Wiley
+P185,10.1002/ppj2.20084,The Plant Phenome Journal,S4210236857,2023,True,29,article,US,5.1,31,Wiley
+P186,10.1002/ppj2.70010,The Plant Phenome Journal,S4210236857,2024,True,12,article,US,5.1,31,Wiley
+P187,10.3390/agriculture12091406,Agriculture,S4210202585,2022,True,51,article,PT,6.57,153,Multidisciplinary Digital Publishing Institute
+P188,10.3390/agriculture15040409,Agriculture,S4210202585,2025,True,11,article,CN,6.57,153,Multidisciplinary Digital Publishing Institute
+P189,10.3390/agriculture15050445,Agriculture,S4210202585,2025,True,8,article,CN,6.57,153,Multidisciplinary Digital Publishing Institute
+P190,10.3390/agronomy15061315,Agronomy,S2738977497,2025,True,9,article,US,5.86,194,Multidisciplinary Digital Publishing Institute
+P191,10.3390/agronomy16020241,Agronomy,S2738977497,2026,True,6,article,BR,5.86,194,Multidisciplinary Digital Publishing Institute
+P192,10.1017/S0016672310000261,Genetics Research,S31188771,2010,True,43,article,ES,2.48,146,Hindawi Publishing Corporation

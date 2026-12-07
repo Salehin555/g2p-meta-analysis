@@ -1,0 +1,7 @@
+group,yield,quality,disease,abiotic_stress,phenology,morphology,production,reproduction,health,carcass_meat,feed_efficiency,behaviour,other
+crop,77,39,21,3,41,40,0,0,0,0,0,0,31
+livestock,0,9,1,0,0,7,27,15,13,17,7,2,12
+poultry,0,3,0,0,0,0,9,5,0,5,1,0,2
+aquaculture,1,1,5,0,0,2,4,0,1,1,2,0,2
+tree,2,5,1,0,0,8,0,0,0,0,0,0,3
+forage,2,1,0,0,2,1,0,0,0,0,0,0,2

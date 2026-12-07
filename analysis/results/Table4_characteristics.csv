@@ -1,0 +1,7 @@
+characteristic,value
+Studies contributing effect sizes,158
+Effect sizes (all contrasts),11201
+Dataset-traits,996
+Median training size (IQR),479 (251–1198)
+Median markers (IQR),35304 (14217–52843)
+Median baseline accuracy r (IQR),0.43 (0.28–0.58)

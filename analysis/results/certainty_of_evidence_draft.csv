@@ -1,0 +1,7 @@
+finding,est,ci,share_high_leak_studies,share_asym_tuning_studies,downgrades,certainty
+Additive LMM variant vs GBLUP,-0.0137476980925219,"[-0.031, +0.004]",0.13,0.26,imprecision,Moderate
+Kernel/non-additive LMM vs GBLUP,0.04162040534538972,"[+0.015, +0.069]",0.13,0.24,inconsistency,Moderate
+Bayesian vs GBLUP,0.015345085460012352,"[-0.002, +0.033]",0.18,0.48,inconsistency; imprecision; publication bias,Very low
+Classical ML vs GBLUP,-0.002253775332542694,"[-0.022, +0.018]",0.2,0.51,risk of bias; inconsistency; imprecision,Very low
+Deep learning vs GBLUP,0.0068420985238047075,"[-0.018, +0.031]",0.21,0.51,risk of bias; inconsistency; imprecision,Very low
+All ML + DL vs GBLUP,0.0060877836488567585,"[-0.010, +0.023]",0.2,0.49,inconsistency; imprecision,Low

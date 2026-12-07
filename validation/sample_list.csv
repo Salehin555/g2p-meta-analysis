@@ -1,0 +1,39 @@
+pid,first_author,pub_year,journal_final,stratum,ptype,pdf_file
+P004,Rao,2025,Animals,animal,method,006_Rao_2025_ExAutoGP_Enhancing_Genomic_Prediction_Stability_and.pdf
+P005,Wang,2022,Journal of Animal Science and Biotechnology/Journal of animal science and biotechnology,animal,benchmark/application,007_Wang_2022_Using_machine_learning_to_improve_the.pdf
+P009,Maldonado,2020,Frontiers in Plant Science,crop; tree,benchmark/application,012_Maldonado_2020_Genome_Wide_Prediction_of_Complex_Traits.pdf
+P010,Liang,2021,Frontiers in Genetics,livestock; tree,method,013_Liang_2021_A_Stacking_Ensemble_Learning_Framework_for.pdf
+P012,Li,2026,Genetics Selection Evolution,livestock; crop,method,015_Li_2026_ReaGP_integrating_residual_units_and_attention.pdf
+P013,Li,2024,Briefings in Bioinformatics,crop; livestock; simulated,method,019_Li_2025_KPRR_a_novel_machine_learning_approach.pdf
+P015,Pook,2020,Frontiers in Genetics,crop; simulated,method,021_Pook_2020_Using_Local_Convolutional_Neural_Networks_for.pdf
+P031,Montesinos-Lopez,2024,Frontiers in Plant Science,plant,method,037_Montesinos-Lopez_2024_Deep_learning_methods_improve_genomic_prediction.pdf
+P033,Chen,2023,The Plant Genome,plant,benchmark/application,039_Chen_2023_Genomic_prediction_with_machine_learning_in.pdf
+P034,Meher,2025,G3 Genes Genomes Genetics,plant,method,040_Meher_2025_Ensemble_of_Bayesian_alphabets_via_constraint.pdf
+P052,Tehseen,2021,Plants,plant,benchmark/application,065_Tehseen_2021_Comparison_of_genomic_prediction_methods_for.pdf
+P054,Montesinos-López,2025,Frontiers in Genetics,plant,benchmark/application,068_Montesinos-Lopez_2025_Artificial_intelligence_meets_genomic_selection_compar.pdf
+P068,Lozada,2023,BMC Genomic Data,plant,benchmark/application,089_Lozada_2023_Ridge_regression_and_deep_learning_models.pdf
+P078,Pedrosa,2024,Journal of Dairy Science,animal,benchmark/application,1-s2.0-S0022030224004971-main.pdf
+P086,Christensen,2012,animal,animal,method,1-s2.0-S1751731112000742-main.pdf
+P088,Zhang,2026,animal,animal,benchmark/application,1-s2.0-S1751731126000741-main.pdf
+P095,Yang,2026,Genetics Selection Evolution,animal,method,100_Yang_2026_Gsformer_a_dual_architecture_deep_learning.pdf
+P098,Ye,2025,Genes,plant,method,105_Ye_2025_Biological_Prior_Knowledge_Embedded_Deep_Neural.pdf
+P100,Crossa,2013,G3 Genes Genomes Genetics,plant,benchmark/application,109_Crossa_2013_Genomic_prediction_in_maize_breeding_populations.pdf
+P104,Souza,2019,Frontiers in Plant Science,plant,benchmark/application,113_Souza_2019_Genomic_Selection_in_Rubber_Tree_Breeding.pdf
+P125,Osatohanmwen,2026,Plant Methods,plant,method,141_Osatohanmwen_2026_2NPLGBM_a_genomic_model_that_merges.pdf
+P127,Bandeira e Sousa,2017,G3 Genes Genomes Genetics,plant,benchmark/application,143_Bandeira_2017_Genomic_enabled_prediction_in_maize_using.pdf
+P128,Shahi,2024,The Plant Genome,plant,benchmark/application,144_Shahi_2025_Exploiting_historical_agronomic_data_to_develop.pdf
+P130,Jiang,2015,Genetics,plant,method,146_Jiang_2015_Modeling_epistasis_in_genomic_selection.pdf
+P137,Kovi,2026,Theoretical and Applied Genetics,plant,benchmark/application,154_Kovi_2026_Genomic_selection_in_timothy_Phleum_pratense.pdf
+P139,Zhou,2026,Briefings in Bioinformatics,plant,method,157_Zhou_2026_GE_BiFormer_bidirectional_cross_attention_integration.pdf
+P145,Zhu,2026,Journal of Animal Science and Biotechnology/Journal of animal science and biotechnology,animal,benchmark/application,164_Zhu_2026_Enhancing_genomic_prediction_for_key_production.pdf
+P147,Yoosefzadeh Najafabadi,2024,The Plant Journal,plant,benchmark/application,166_Yoosefzadeh_2025_Machine_learning_enhanced_multi_trait_genomic.pdf
+P148,Lopez,2020,Genes,animal,benchmark/application,168_Lopez_2020_Single_step_genomic_evaluation_for_meat.pdf
+P151,Cuevas,2018,G3 Genes Genomes Genetics,plant,benchmark/application,171_Cuevas_2018_Genomic_enabled_prediction_Kernel_models_with.pdf
+P154,Azodi,2019,G3 Genes Genomes Genetics,plant,benchmark/application,174_Azodi_2019_Benchmarking_parametric_and_machine_learning_models.pdf
+P164,Haque,2023,Animals,animal,benchmark/application,186_Haque_2024_Genomic_Predictions_in_Korean_Hanwoo_Cows.pdf
+P175,Yu,2022,IEEE Access,plant,benchmark/application,Predicting_Phenotypes_From_High-Dimensional_Genomes_Using_Gradient_Boosting_Decision_Trees.pdf
+P176,Endelman,2011,The Plant Genome,plant,benchmark/application,The Plant Genome - 2011 - Endelman - Ridge Regression and Other Kernels for Genomic Selection with R Package rrBLUP.pdf
+P188,He,2025,Agriculture,plant,method,agriculture-15-00409.pdf
+P189,Diao,2025,Agriculture,animal,method,agriculture-15-00445.pdf
+P190,McBreen,2025,Agronomy,plant,benchmark/application,agronomy-15-01315.pdf
+P192,Gonzalez-Recio,2010,Genetics Research,animal,method,l2-boosting-algorithm-applied-to-high-dimensional-problems-in-genomic-selection.pdf
