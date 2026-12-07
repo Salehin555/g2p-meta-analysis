@@ -97,21 +97,38 @@ elig = A[low("eligible_meta").ne("no") & A.period.notna()]
 share = pd.DataFrame({k: v[elig.index].groupby(elig.period).mean() * 100 for k, v in issues.items()}).T
 overall = pd.Series({k: v[elig.index].mean() * 100 for k, v in issues.items()})
 nper = elig.period.value_counts().reindex(share.columns)
-pcol = [("#f2f2f2", "o"), ("#cfcfcf", "s"), ("#9a9a9a", "D"), ("#4d4d4d", "o")]
-fig, ax = plt.subplots(figsize=(6.6, 3.3))
-for i, iss in enumerate(share.index):
-    y = len(share) - 1 - i
-    v = share.loc[iss].values
-    ax.plot([v.min(), v.max()], [y, y], color="#bdbdbd", lw=2.2, solid_capstyle="round", zorder=1)
-    ax.annotate("", xy=(v[-1], y + 0.28), xytext=(v[0], y + 0.28), arrowprops=dict(arrowstyle="-|>", color="#9e9e9e", lw=0.6, mutation_scale=6))
-    for (c, mk), val, per in zip(pcol, v, share.columns):
-        ax.scatter(val, y, s=38 if per != "2024–2026" else 48, marker=mk, color=c, edgecolor=BLACK, linewidth=0.7, zorder=3)
-    ax.text(101, y, f"{overall[iss]:.0f}%", va="center", fontsize=8)
-ax.text(101, len(share) - 0.35, "All", va="center", fontsize=8, fontweight="bold")
-ax.set_yticks(range(len(share))); ax.set_yticklabels(share.index[::-1]); ax.set_xlim(-2, 100); ax.set_ylim(-0.6, len(share) - 0.2)
-ax.set_xlabel("Share of studies (%)"); ax.grid(axis="y", visible=False)
-handles = [Line2D([], [], marker=mk, ls="", markersize=6, markerfacecolor=c, markeredgecolor=BLACK, label=f"{p} (n = {nper[p]})") for (c, mk), p in zip(pcol, share.columns)]
-ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.45, -0.2), ncol=4, columnspacing=1.2, handletextpad=0.3)
+order = [("Fairness of comparison", "blue", ["Random cross-validation only", "Tuning favors the new method", "High leakage risk", "No GBLUP or rrBLUP baseline"]),
+         ("Reporting and openness", "sand", ["Incomplete reporting (n, markers, h², SE)", "No code shared", "No data shared"])]
+pcol = [("#e6eef6", "o"), ("#b3c7dd", "s"), ("#7c9cbf", "D"), ("#3f5f86", "o")]
+WORSE, BETTER = DARK["rose"], DARK["green"]
+nrow = sum(len(g[2]) + 1 for g in order)
+fig = plt.figure(figsize=(6.8, 3.9))
+ax = fig.add_axes([0.335, 0.20, 0.50, 0.76]); bx = fig.add_axes([0.87, 0.20, 0.11, 0.76], sharey=ax)
+y = nrow - 1; yt, yl = [], []
+for gname, gcol, items in order:
+    for a_ in (ax, bx):
+        a_.add_patch(Rectangle((-5, y - len(items) - 0.45), 120, len(items) + 0.9, facecolor=PAL[gcol][0], edgecolor="none", alpha=0.55, zorder=0))
+    ax.text(-0.02, y + 0.05, gname, transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=8.5, fontweight="bold")
+    y -= 1
+    for iss in items:
+        v = share.loc[iss].values
+        ax.plot([v.min(), v.max()], [y, y], color="#c9c9c2", lw=3.2, solid_capstyle="round", zorder=1)
+        col = WORSE if v[-1] > v[0] else BETTER
+        ax.annotate("", xy=(v[-1], y + 0.33), xytext=(v[0], y + 0.33), arrowprops=dict(arrowstyle="-|>", color=col, lw=0.9, mutation_scale=7))
+        for (c, mk), val, per in zip(pcol, v, share.columns):
+            ax.scatter(val, y, s=40 if per != "2024–2026" else 50, marker=mk, color=c, edgecolor="#2b2b2b", linewidth=0.6, zorder=3)
+        bx.barh(y, overall[iss], height=0.56, color=PAL[gcol][0], edgecolor=PAL[gcol][1], linewidth=0.8, zorder=2)
+        bx.text(overall[iss] + 3, y, f"{overall[iss]:.0f}%", va="center", fontsize=8)
+        yt.append(y); yl.append(iss); y -= 1
+ax.set_yticks(yt); ax.set_yticklabels(yl, fontsize=8.2); ax.tick_params(axis="y", length=0)
+ax.set_xlim(-3, 100); ax.set_ylim(-0.6, nrow - 0.4); ax.set_xlabel("Share of studies by period (%)")
+ax.grid(axis="y", visible=False); ax.spines["left"].set_visible(False)
+bx.set_xlim(0, 100); bx.set_xticks([0, 50, 100]); bx.set_xticklabels(["0", "50", "100"], fontsize=7.5); bx.tick_params(axis="y", left=False, labelleft=False)
+bx.grid(axis="y", visible=False); bx.spines["left"].set_visible(False); bx.set_xlabel("Share (%)")
+bx.set_title("All 181 studies", fontsize=8.5, fontweight="bold", pad=3)
+handles = [Line2D([], [], marker=mk, ls="", markersize=6, markerfacecolor=c, markeredgecolor="#2b2b2b", label=f"{p} (n = {nper[p]})") for (c, mk), p in zip(pcol, share.columns)]
+handles += [Line2D([], [], color=WORSE, lw=1.2, marker=">", markersize=4, label="Increased over time"), Line2D([], [], color=BETTER, lw=1.2, marker="<", markersize=4, label="Decreased over time")]
+fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.52, -0.005), ncol=3, columnspacing=1.4, handletextpad=0.4, fontsize=8)
 save(fig, P("Fig6_audit_by_period")); share.to_csv(os.path.join(RES, "Fig6_data_audit_share.csv"))
 t5 = pd.DataFrame({"issue": list(issues), "studies_with_issue": [int(v[elig.index].sum()) for v in issues.values()],
                    "share": [float(v[elig.index].mean()) for v in issues.values()], "n_studies": len(elig)})
@@ -126,35 +143,55 @@ famlab = {"Additive LMM variant": "Additive LMM variants", "Kernel/non-additive 
           "Classical ML": "Classical ML", "Deep learning": "Deep learning", "All ML + DL (non-linear learners)": "All ML and DL"}
 x5lab = {"Omics (transcriptome/metabolome/microbiome)": "Omics layers", "Phenomic (spectral/UAV)": "Phenomic data", "Pedigree / single-step": "Pedigree / single-step",
          "G×E / multi-environment": "G×E / multi-environment", "Multi-trait": "Multi-trait", "Environmental covariates": "Environmental covariates"}
-panels = [("A   Method families (same inputs as GBLUP)", [(famlab.get(r.label, r.label), r, FAMILY.get(r.label, "teal"), r.label.startswith("All")) for _, r in fam.iterrows()]),
-          ("B   Machine-learning and deep-learning algorithms", [(r.label, r, FAMILY.get(algfam.get(r.label, ""), "teal"), False) for _, r in alg.sort_values("est").iterrows()]),
-          ("C   Extra information (vs the same model without it)", [(x5lab.get(r.label, r.label), r, "rose", False) for _, r in rq5.sort_values("est").iterrows()])]
-nrow = sum(len(p[1]) + 1 for p in panels)
-fig = plt.figure(figsize=(6.6, 0.25 * nrow + 1.0))
-ax = fig.add_axes([0.30, 0.09, 0.34, 0.84])
-y = nrow; yt, yl = [], []
-for title, items in panels:
-    ax.add_patch(Rectangle((-10, y - len(items) - 0.5), 20, len(items) + 1, facecolor="#f7f7f5", edgecolor="none", zorder=0))
+panels = [("A   Method families (same inputs as GBLUP)", "blue", [(famlab.get(r.label, r.label), r, FAMILY.get(r.label, "teal"), r.label.startswith("All")) for _, r in fam.iterrows()]),
+          ("B   Machine-learning and deep-learning algorithms", "green", [(r.label + (r"$^{\dagger}$" if r.label.startswith("RNN") else ""), r, FAMILY.get(algfam.get(r.label, ""), "teal"), False) for _, r in alg.sort_values("est").iterrows()]),
+          ("C   Extra information (vs the same model without it)", "rose", [(x5lab.get(r.label, r.label), r, "rose", False) for _, r in rq5.sort_values("est").iterrows()])]
+nrow = sum(len(p[2]) + 1 for p in panels)
+fig = plt.figure(figsize=(6.8, 0.25 * nrow + 1.55))
+ax = fig.add_axes([0.30, 0.15, 0.34, 0.78])
+XL = (-0.65, 1.12)
+ax.axvspan(-0.025, 0.025, color=PAL["teal"][0], zorder=0.4, lw=0)
+ax.axvline(-0.025, color=PAL["teal"][1], lw=0.5, zorder=0.5); ax.axvline(0.025, color=PAL["teal"][1], lw=0.5, zorder=0.5)
+y = nrow; yt, yl = [], []; zebra = 0
+for title, pc, items in panels:
+    ax.add_patch(Rectangle((XL[0], y - 0.5), XL[1] - XL[0], 1, facecolor=PAL[pc][0], edgecolor="none", zorder=0.3))
     ax.text(-0.02, y, title, transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=8.5, fontweight="bold")
     y -= 1
-    for lab, r, col, bold in items:
-        ax.plot([r.pi_lb, r.pi_ub], [y, y], color="#b5b5b5", lw=0.9, zorder=1)
-        ax.plot([r.ci_lb, r.ci_ub], [y, y], color=DARK[col], lw=3.0, solid_capstyle="butt", zorder=2)
-        ax.scatter(r.est, y, marker="D" if bold else "o", s=22 if bold else 16, color=PAL[col][0], edgecolor=BLACK, linewidth=0.7, zorder=3)
-        ax.text(1.02, y, f"{r.est:+.3f}  [{r.ci_lb:+.3f}, {r.ci_ub:+.3f}]".replace("-", "\u2212"), transform=ax.get_yaxis_transform(), va="center", fontsize=8)
-        ax.text(1.80, y, f"{int(r.k):,}", transform=ax.get_yaxis_transform(), va="center", ha="right", fontsize=8)
-        ax.text(1.98, y, f"{int(r.m_studies)}", transform=ax.get_yaxis_transform(), va="center", ha="right", fontsize=8)
+    for lab, r, col, summ in items:
+        if zebra % 2 == 0:
+            ax.add_patch(Rectangle((XL[0], y - 0.5), XL[1] - XL[0], 1, facecolor="#f5f5f2", edgecolor="none", zorder=0.2))
+        zebra += 1
+        ax.plot([r.pi_lb, r.pi_ub], [y, y], color="#a9a9a2", lw=0.8, zorder=1)
+        for xe in (r.pi_lb, r.pi_ub): ax.plot([xe, xe], [y - 0.13, y + 0.13], color="#a9a9a2", lw=0.8, zorder=1)
+        if summ:
+            ax.add_patch(plt.Polygon([[r.ci_lb, y], [r.est, y + 0.32], [r.ci_ub, y], [r.est, y - 0.32]], closed=True,
+                                     facecolor=PAL[col][0], edgecolor=DARK[col], lw=1.0, zorder=3))
+        else:
+            ax.plot([r.ci_lb, r.ci_ub], [y, y], color=DARK[col], lw=3.4, solid_capstyle="round", zorder=2)
+            ax.scatter(r.est, y, marker="o", s=20, color="white", edgecolor=DARK[col], linewidth=1.1, zorder=3)
+        fw = "bold" if summ else "normal"
+        ax.text(1.02, y, f"{r.est:+.3f}  [{r.ci_lb:+.3f}, {r.ci_ub:+.3f}]".replace("-", "\u2212"), transform=ax.get_yaxis_transform(), va="center", fontsize=8, fontweight=fw)
+        ax.text(1.80, y, f"{int(r.k):,}", transform=ax.get_yaxis_transform(), va="center", ha="right", fontsize=8, fontweight=fw)
+        ax.text(1.98, y, f"{int(r.m_studies)}", transform=ax.get_yaxis_transform(), va="center", ha="right", fontsize=8, fontweight=fw)
         yt.append(y); yl.append(lab); y -= 1
 ax.set_yticks(yt); ax.set_yticklabels(yl, fontsize=8); ax.tick_params(axis="y", length=0)
-ax.axvline(0, color=BLACK, lw=0.7, ls=(0, (3, 2))); ax.set_xlim(-0.65, 1.12); ax.set_ylim(0.3, nrow + 0.7)
-ax.grid(axis="y", visible=False); ax.spines["left"].set_visible(False)
+for t_, (lab, r, col, summ) in zip(ax.get_yticklabels(), [it for p in panels for it in p[2]]):
+    if summ: t_.set_fontweight("bold")
+ax.axvline(0, color=BLACK, lw=0.7, ls=(0, (3, 2)), zorder=1.5); ax.set_xlim(*XL); ax.set_ylim(0.5, nrow + 0.5)
+ax.grid(axis="y", visible=False); ax.grid(axis="x", color="#e6e6e0", lw=0.5, zorder=0.25); ax.spines["left"].set_visible(False)
 ax.set_xlabel(r"$\Delta z$ = atanh($r_{method}$) − atanh($r_{reference}$)")
 top = ax.secondary_xaxis("top", functions=(dr_of, dz_of)); top.set_xticks([-0.2, 0, 0.2, 0.4])
 top.set_xlabel(f"Equivalent difference in r at r$_0$ = {R0:.2f}", fontsize=8.5)
 for xx, h in [(1.02, r"$\Delta z$  [95% CI]"), (1.80, "k"), (1.98, "m")]:
-    ax.text(xx, nrow + 0.95, h, transform=ax.get_yaxis_transform(), ha="left" if xx < 1.1 else "right", va="bottom", fontsize=8, fontweight="bold")
-leg = [Line2D([], [], color="#555555", lw=3.0, label="95% confidence interval (color = family)"), Line2D([], [], color="#b5b5b5", lw=0.9, label="95% prediction interval")]
-fig.legend(handles=leg, loc="lower center", bbox_to_anchor=(0.5, -0.005), ncol=2, fontsize=8)
+    ax.text(xx, nrow + 0.75, h, transform=ax.get_yaxis_transform(), ha="left" if xx < 1.1 else "right", va="bottom", fontsize=8, fontweight="bold")
+fl = [("Additive LMM", "grey"), ("Kernel", "blue"), ("Bayesian", "sand"), ("Classical ML", "green"), ("Deep learning", "lav"), ("ML and DL", "teal"), ("Extra information", "rose")]
+leg1 = [Line2D([], [], color=DARK[c], lw=3.4, solid_capstyle="round", label=l) for l, c in fl]
+leg2 = [Line2D([], [], color="#a9a9a2", lw=0.8, marker="|", markersize=5, label="95% prediction interval"),
+        Patch(facecolor=PAL["teal"][0], edgecolor=PAL["teal"][1], lw=0.5, label=r"Equivalence margin ($\pm$0.025)"),
+        Patch(facecolor=PAL["teal"][0], edgecolor=DARK["teal"], lw=1.0, label="Pooled ML and DL (diamond = 95% CI)")]
+fig.legend(handles=leg1, loc="lower center", bbox_to_anchor=(0.5, 0.05), ncol=7, fontsize=7.6, columnspacing=1.0, handlelength=1.6, handletextpad=0.4)
+fig.legend(handles=leg2, loc="lower center", bbox_to_anchor=(0.5, 0.024), ncol=3, fontsize=7.6, columnspacing=1.4, handlelength=1.6, handletextpad=0.4)
+fig.text(0.5, 0.008, r"$^{\dagger}$RNN/LSTM: three studies, dominated by one study with high leakage risk", ha="center", fontsize=7.4)
 save(fig, P("Fig7_forest_pooled_differences"))
 
 # ============================================================ Fig 8 — meta-regression with confidence bands
