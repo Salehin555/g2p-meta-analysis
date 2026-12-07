@@ -2,6 +2,7 @@ issue,studies_with_issue,share,n_studies
 Random cross-validation only,106,0.585635359116022,181
 "Incomplete reporting (n, markers, h², SE)",113,0.6243093922651933,181
 No code shared,97,0.5359116022099447,181
+No data shared,56,0.30939226519337015,181
 Tuning favors the new method,63,0.34806629834254144,181
 High leakage risk,32,0.17679558011049723,181
 No GBLUP or rrBLUP baseline,14,0.07734806629834254,181

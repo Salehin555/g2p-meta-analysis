@@ -76,7 +76,8 @@ for s in ax.spines.values(): s.set_visible(False)
 for i in range(ct.shape[0]):
     for j in range(ct.shape[1]):
         v = ct.values[i, j]
-        ax.text(j, i, v, ha="center", va="center", fontsize=8, color=BLACK if v else "#9e9e9e")
+        ax.text(j, i, v if v else "", ha="center", va="center", fontsize=8, color=BLACK)
+ax.set_xlabel("Trait category"); ax.set_ylabel("Species group")
 save(fig, P("Fig5_coverage_heatmap")); ct.to_csv(os.path.join(RES, "Fig5_data_coverage.csv"))
 
 # ============================================================ Fig 6 — dot-range plot of audit issues by period
@@ -87,6 +88,7 @@ issues = {
     "Random cross-validation only": low("validation_design").eq("random_cv"),
     "Incomplete reporting (n, markers, h², SE)": (low("reports_n").eq("no") | low("reports_markers").eq("no") | low("reports_h2").eq("no") | low("reports_sd_se").eq("no")),
     "No code shared": ~low("open_code").isin(["yes", "partial"]),
+    "No data shared": ~low("open_data").isin(["yes", "partial"]),
     "Tuning favors the new method": low("tuning_symmetry").eq("asymmetric_favours_new"),
     "High leakage risk": low("leakage_risk").eq("high"),
     "No GBLUP or rrBLUP baseline": ~low("baseline_included").isin(["gblup", "rrblup"]),
@@ -95,22 +97,20 @@ elig = A[low("eligible_meta").ne("no") & A.period.notna()]
 share = pd.DataFrame({k: v[elig.index].groupby(elig.period).mean() * 100 for k, v in issues.items()}).T
 overall = pd.Series({k: v[elig.index].mean() * 100 for k, v in issues.items()})
 nper = elig.period.value_counts().reindex(share.columns)
-pcol = [("grey", "o"), ("sand", "s"), ("green", "D"), ("blue", "o")]
-fig, ax = plt.subplots(figsize=(6.6, 3.0))
+pcol = [("#f2f2f2", "o"), ("#cfcfcf", "s"), ("#9a9a9a", "D"), ("#4d4d4d", "o")]
+fig, ax = plt.subplots(figsize=(6.6, 3.3))
 for i, iss in enumerate(share.index):
     y = len(share) - 1 - i
     v = share.loc[iss].values
     ax.plot([v.min(), v.max()], [y, y], color="#bdbdbd", lw=2.2, solid_capstyle="round", zorder=1)
     ax.annotate("", xy=(v[-1], y + 0.28), xytext=(v[0], y + 0.28), arrowprops=dict(arrowstyle="-|>", color="#9e9e9e", lw=0.6, mutation_scale=6))
     for (c, mk), val, per in zip(pcol, v, share.columns):
-        ax.scatter(val, y, s=38 if per != "2024–2026" else 48, marker=mk, color=PAL[c][0] if per != "2024–2026" else DARK[c],
-                   edgecolor=DARK[c] if per != "2024–2026" else BLACK, linewidth=0.8, zorder=3)
+        ax.scatter(val, y, s=38 if per != "2024–2026" else 48, marker=mk, color=c, edgecolor=BLACK, linewidth=0.7, zorder=3)
     ax.text(101, y, f"{overall[iss]:.0f}%", va="center", fontsize=8)
 ax.text(101, len(share) - 0.35, "All", va="center", fontsize=8, fontweight="bold")
 ax.set_yticks(range(len(share))); ax.set_yticklabels(share.index[::-1]); ax.set_xlim(-2, 100); ax.set_ylim(-0.6, len(share) - 0.2)
 ax.set_xlabel("Share of studies (%)"); ax.grid(axis="y", visible=False)
-handles = [Line2D([], [], marker=mk, ls="", markersize=6, markerfacecolor=(PAL[c][0] if p != "2024–2026" else DARK[c]),
-                  markeredgecolor=(DARK[c] if p != "2024–2026" else BLACK), label=f"{p} (n = {nper[p]})") for (c, mk), p in zip(pcol, share.columns)]
+handles = [Line2D([], [], marker=mk, ls="", markersize=6, markerfacecolor=c, markeredgecolor=BLACK, label=f"{p} (n = {nper[p]})") for (c, mk), p in zip(pcol, share.columns)]
 ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.45, -0.2), ncol=4, columnspacing=1.2, handletextpad=0.3)
 save(fig, P("Fig6_audit_by_period")); share.to_csv(os.path.join(RES, "Fig6_data_audit_share.csv"))
 t5 = pd.DataFrame({"issue": list(issues), "studies_with_issue": [int(v[elig.index].sum()) for v in issues.values()],
@@ -130,8 +130,8 @@ panels = [("A   Method families (same inputs as GBLUP)", [(famlab.get(r.label, r
           ("B   Machine-learning and deep-learning algorithms", [(r.label, r, FAMILY.get(algfam.get(r.label, ""), "teal"), False) for _, r in alg.sort_values("est").iterrows()]),
           ("C   Extra information (vs the same model without it)", [(x5lab.get(r.label, r.label), r, "rose", False) for _, r in rq5.sort_values("est").iterrows()])]
 nrow = sum(len(p[1]) + 1 for p in panels)
-fig = plt.figure(figsize=(7.2, 0.235 * nrow + 1.0))
-ax = fig.add_axes([0.29, 0.09, 0.37, 0.84])
+fig = plt.figure(figsize=(6.6, 0.25 * nrow + 1.0))
+ax = fig.add_axes([0.30, 0.09, 0.34, 0.84])
 y = nrow; yt, yl = [], []
 for title, items in panels:
     ax.add_patch(Rectangle((-10, y - len(items) - 0.5), 20, len(items) + 1, facecolor="#f7f7f5", edgecolor="none", zorder=0))
@@ -139,28 +139,28 @@ for title, items in panels:
     y -= 1
     for lab, r, col, bold in items:
         ax.plot([r.pi_lb, r.pi_ub], [y, y], color="#b5b5b5", lw=0.9, zorder=1)
-        ax.plot([r.ci_lb, r.ci_ub], [y, y], color=DARK[col], lw=2.6, solid_capstyle="butt", zorder=2)
-        ax.scatter(r.est, y, marker="D" if bold else "o", s=34 if bold else 26, color=PAL[col][0], edgecolor=BLACK, linewidth=0.7, zorder=3)
-        ax.text(1.02, y, f"{r.est:+.3f}  [{r.ci_lb:+.3f}, {r.ci_ub:+.3f}]", transform=ax.get_yaxis_transform(), va="center", fontsize=7.6)
-        ax.text(1.70, y, f"{int(r.k):,}", transform=ax.get_yaxis_transform(), va="center", ha="right", fontsize=7.6)
-        ax.text(1.86, y, f"{int(r.m_studies)}", transform=ax.get_yaxis_transform(), va="center", ha="right", fontsize=7.6)
+        ax.plot([r.ci_lb, r.ci_ub], [y, y], color=DARK[col], lw=3.0, solid_capstyle="butt", zorder=2)
+        ax.scatter(r.est, y, marker="D" if bold else "o", s=22 if bold else 16, color=PAL[col][0], edgecolor=BLACK, linewidth=0.7, zorder=3)
+        ax.text(1.02, y, f"{r.est:+.3f}  [{r.ci_lb:+.3f}, {r.ci_ub:+.3f}]".replace("-", "\u2212"), transform=ax.get_yaxis_transform(), va="center", fontsize=8)
+        ax.text(1.80, y, f"{int(r.k):,}", transform=ax.get_yaxis_transform(), va="center", ha="right", fontsize=8)
+        ax.text(1.98, y, f"{int(r.m_studies)}", transform=ax.get_yaxis_transform(), va="center", ha="right", fontsize=8)
         yt.append(y); yl.append(lab); y -= 1
 ax.set_yticks(yt); ax.set_yticklabels(yl, fontsize=8); ax.tick_params(axis="y", length=0)
 ax.axvline(0, color=BLACK, lw=0.7, ls=(0, (3, 2))); ax.set_xlim(-0.65, 1.12); ax.set_ylim(0.3, nrow + 0.7)
 ax.grid(axis="y", visible=False); ax.spines["left"].set_visible(False)
-ax.set_xlabel(r"$\Delta z$ = atanh($r_{method}$) − atanh($r_{GBLUP}$)")
-top = ax.secondary_xaxis("top", functions=(dr_of, dz_of)); top.set_xticks([-0.4, -0.2, 0, 0.2, 0.4, 0.5])
+ax.set_xlabel(r"$\Delta z$ = atanh($r_{method}$) − atanh($r_{reference}$)")
+top = ax.secondary_xaxis("top", functions=(dr_of, dz_of)); top.set_xticks([-0.2, 0, 0.2, 0.4])
 top.set_xlabel(f"Equivalent difference in r at r$_0$ = {R0:.2f}", fontsize=8.5)
-for xx, h in [(1.02, r"$\Delta z$  [95% CI]"), (1.70, "k"), (1.86, "m")]:
+for xx, h in [(1.02, r"$\Delta z$  [95% CI]"), (1.80, "k"), (1.98, "m")]:
     ax.text(xx, nrow + 0.95, h, transform=ax.get_yaxis_transform(), ha="left" if xx < 1.1 else "right", va="bottom", fontsize=8, fontweight="bold")
-leg = [Line2D([], [], color="#555555", lw=2.6, label="95% confidence interval"), Line2D([], [], color="#b5b5b5", lw=0.9, label="95% prediction interval")]
-fig.legend(handles=leg, loc="lower center", bbox_to_anchor=(0.5, -0.005), ncol=2, fontsize=7.5)
+leg = [Line2D([], [], color="#555555", lw=3.0, label="95% confidence interval (color = family)"), Line2D([], [], color="#b5b5b5", lw=0.9, label="95% prediction interval")]
+fig.legend(handles=leg, loc="lower center", bbox_to_anchor=(0.5, -0.005), ncol=2, fontsize=8)
 save(fig, P("Fig7_forest_pooled_differences"))
 
 # ============================================================ Fig 8 — meta-regression with confidence bands
 nl = M[~M.extra_info_contrast & M.family2.isin(["Classical ML", "Deep learning"])].copy()
 fig, axes = plt.subplots(1, 2, figsize=(7.0, 3.0), sharey=True)
-for ax, var, lab, tag in [(axes[0], "log_ntrain", "Training-set size", "(a)"), (axes[1], "h2", "Reported heritability", "(b)")]:
+for ax, var, lab, tag in [(axes[0], "log_ntrain", "Training-set size", "A"), (axes[1], "h2", "Reported heritability", "B")]:
     d = nl.dropna(subset=[var])
     agg = d.groupby(["dataset_key", "family2"]).agg(x=(var, "mean"), y=("yi", "mean"), w=("vi", lambda v: (1 / v).sum())).reset_index()
     for f, mk in [("Classical ML", "o"), ("Deep learning", "s")]:
@@ -173,25 +173,28 @@ for ax, var, lab, tag in [(axes[0], "log_ntrain", "Training-set size", "(a)"), (
     ax.fill_between(xs, pr - 1.96 * se, pr + 1.96 * se, color="#d9d9d9", alpha=0.7, lw=0, zorder=1)
     ax.plot(xs, pr, color=BLACK, lw=1.3, zorder=3)
     t = fit.table().iloc[1]
-    ax.text(0.03, 0.96, f"{tag}  slope = {t.estimate:+.3f}, p = {t.p_robust:.2f}\n      k = {fit.k:,}; studies = {fit.m_studies}", transform=ax.transAxes, va="top", fontsize=8, bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="#bdbdbd", lw=0.6), zorder=5)
+    unit = " per tenfold n" if var == "log_ntrain" else " per unit"
+    ax.text(0.03, 0.97, tag, transform=ax.transAxes, va="top", fontsize=10, fontweight="bold", zorder=5)
+    ax.text(0.97, 0.03, f"slope{unit} = {t.estimate:+.3f}, p = {t.p_robust:.2f}\nk = {fit.k:,}; studies = {fit.m_studies}".replace("-", "\u2212"), transform=ax.transAxes, va="bottom", ha="right", fontsize=8, bbox=dict(boxstyle="round,pad=0.25", fc=(1, 1, 1, 0.85), ec="#bdbdbd", lw=0.6), zorder=5)
     ax.axhline(0, color=BLACK, lw=0.6, ls=(0, (3, 2))); ax.set_xlabel(lab)
     if var == "log_ntrain": ax.set_xticks([2, 3, 4, 5]); ax.set_xticklabels(["100", "1,000", "10,000", "100,000"])
 axes[0].set_ylabel(r"$\Delta z$ vs GBLUP (dataset-trait mean)"); axes[0].set_ylim(-0.6, 0.6)
-axes[1].legend(loc="lower right", markerscale=1.0)
+axes[1].legend(loc="upper right", markerscale=1.0, frameon=True, framealpha=0.9, edgecolor="#bdbdbd")
 save(fig, P("Fig8_metaregression_bubbles"))
 
 # ============================================================ Fig S1 — contour-enhanced funnel plots
 fams = ["Kernel/non-additive LMM", "Bayesian", "Classical ML", "Deep learning"]
 fig, axes = plt.subplots(1, 4, figsize=(7.4, 2.5), sharey=True)
 for ax, f in zip(axes, fams):
-    d = M[~M.extra_info_contrast & (M.family2 == f)]; se = np.sqrt(d.vi); smax = se.quantile(0.995)
+    d = M[~M.extra_info_contrast & (M.family2 == f)]; se = np.sqrt(d.vi); smax = max(0.24, se.quantile(0.999))
     s = np.linspace(0, smax, 60)
-    ax.fill_betweenx(s, -2.58 * s, 2.58 * s, color="#ececec", lw=0); ax.fill_betweenx(s, -1.96 * s, 1.96 * s, color="#f7f7f7", lw=0)
+    ax.fill_betweenx(s, -2.58 * s, 2.58 * s, color="#c8c8c8", lw=0); ax.fill_betweenx(s, -1.96 * s, 1.96 * s, color="#e6e6e6", lw=0)
     ax.scatter(d.yi, se, s=4, color=PAL[FAMILY[f]][1], alpha=0.35, edgecolor="none")
     mu = fam.set_index("label").est.get(f, 0); ax.axvline(mu, color=BLACK, lw=0.8); ax.axvline(0, color=BLACK, lw=0.5, ls=(0, (3, 2)))
-    ax.set_title(famlab.get(f, f), fontsize=8.5); ax.set_xlim(-0.8, 0.8); ax.set_ylim(smax, 0); ax.set_xlabel(r"$\Delta z$")
+    ax.set_title(famlab.get(f, f), fontsize=8.5); ax.set_xlim(-1.2, 1.2); ax.set_ylim(smax, 0)
+    print("S1 outside", f, int(((d.yi.abs() > 1.2) | (se > smax)).sum()), len(d)); ax.set_xlabel(r"$\Delta z$")
 axes[0].set_ylabel("Standard error")
-fig.legend(handles=[Patch(color="#f7f7f7", label="p > 0.05"), Patch(color="#ececec", label="0.01 < p < 0.05"), Patch(color="white", ec="#cccccc", label="p < 0.01")],
+fig.legend(handles=[Patch(color="#e6e6e6", label="p > 0.05"), Patch(color="#c8c8c8", label="0.01 < p < 0.05"), Patch(color="white", ec="#cccccc", label="p < 0.01")],
            loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.12), fontsize=7.5)
 save(fig, P("FigS1_funnel_plots"))
 
@@ -201,11 +204,11 @@ keep = ["Main analysis (rho = 0.8)", "rho = 0.5", "rho = 0.9", "Exclude high lea
         "Exclude values read/digitised from figures", "Exclude accuracies above sqrt(h2)", "Random CV only", "Structured/forward validation only",
         "GBLUP/rrBLUP baseline only", "Trim outliers (|robust z| > 3)", "Include broken-baseline rows", "One estimate per study-dataset (best method only)"]
 pretty_s = {"Main analysis (rho = 0.8)": "Main analysis (ρ = 0.8)", "rho = 0.5": "ρ = 0.5", "rho = 0.9": "ρ = 0.9", "Exclude high leakage-risk studies": "Exclude high leakage risk",
-            "Low leakage AND symmetric tuning": "Low leakage and symmetric tuning", "Exclude values read/digitised from figures": "Exclude digitized values",
+            "Low leakage AND symmetric tuning": "Low leakage and symmetric tuning", "Exclude values read/digitised from figures": "Exclude values read from figures",
             "Exclude accuracies above sqrt(h2)": "Exclude accuracies above √h²", "Structured/forward validation only": "Structured or forward validation",
             "GBLUP/rrBLUP baseline only": "GBLUP or rrBLUP baseline only", "Trim outliers (|robust z| > 3)": "Trim outliers (|z| > 3)",
             "Include broken-baseline rows": "Restore failed-baseline rows", "One estimate per study-dataset (best method only)": "Best method per dataset only"}
-groups = [("All ML + DL", "All ML and DL", "teal"), ("Deep learning", "Deep learning", "lav"), ("Kernel/non-additive LMM", "Kernel / non-additive LMM", "blue")]
+groups = [("All ML + DL", "All ML and DL", "grey"), ("Deep learning", "Deep learning", "lav"), ("Kernel/non-additive LMM", "Kernel / non-additive LMM", "blue")]
 fig, axes = plt.subplots(1, 3, figsize=(7.4, 3.6), sharey=True)
 for ax, (fk, ft, col) in zip(axes, groups):
     d = sens[(sens.family == fk) & sens.label.isin(keep)].set_index("label").reindex(keep).dropna(subset=["est"])

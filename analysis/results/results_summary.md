@@ -237,3 +237,6 @@ Test that families differ (robust Wald F, df1=4, df2=138): F = 0.36, p = 0.835.
 | Classical ML vs GBLUP | -0.002 [-0.022, +0.018] | 20% | 51% | risk of bias; inconsistency; imprecision | **Very low** |
 | Deep learning vs GBLUP | +0.007 [-0.018, +0.031] | 21% | 51% | risk of bias; inconsistency; imprecision | **Very low** |
 | All ML + DL vs GBLUP | +0.006 [-0.010, +0.023] | 20% | 49% | inconsistency; imprecision | **Low** |
+| Environmental covariates vs GBLUP | +0.296 [+0.029, +0.564] | 0% | 33% | inconsistency; imprecision; publication bias | **Very low** |
+| G×E / multi-environment vs GBLUP | +0.149 [+0.065, +0.234] | 17% | 22% | inconsistency | **Moderate** |
+| Multi-trait vs GBLUP | +0.139 [+0.007, +0.270] | 18% | 29% | inconsistency; publication bias | **Low** |

@@ -262,6 +262,14 @@ def grade_row(fam, d):
                 share_high_leak_studies=round(hi_leak, 2), share_asym_tuning_studies=round(asym, 2),
                 downgrades="; ".join(downs) or "none", certainty=level)
 g = [grade_row(f, meth[meth.family2 == f]) for f in FAM_ORDER] + [grade_row("All ML + DL", nonlin)]
+# information contrasts (RQ5): same rules; Egger test run on each subset with >= 5 studies
+for t in ["Environmental covariates", "G×E / multi-environment", "Multi-trait"]:
+    d = xinf[xinf.xtype == t]
+    if d.pid.nunique() >= 5:
+        X = np.column_stack([np.ones(len(d)), np.sqrt(d.vi.values)])
+        tt = fit_3level(d.yi, d.vi, X, d.pid, d.dataset_key, terms=["intercept", "sqrt_vi"]).table().iloc[1]
+        eg = pd.concat([eg, pd.DataFrame([dict(family=t, p_robust=tt.p_robust)])], ignore_index=True)
+    g.append(grade_row(t, d))
 g = pd.DataFrame([x for x in g if x]); g.to_csv(os.path.join(RES, "certainty_of_evidence_draft.csv"), index=False)
 H("\n## Certainty of evidence (DRAFT — rule-based, must be reviewed by the authors)\n")
 H("| Finding | Δz [95% CI] | high-leakage studies | asymmetric-tuning studies | downgraded for | certainty |"); H("|---|---|---|---|---|---|")
