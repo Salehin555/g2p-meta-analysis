@@ -125,3 +125,17 @@ def network(ax, cx, cy, s, z=5):
                 T.line([us[a], us[a + 1]], [v1, v2], color="#b5b5aa", lw=0.4, zorder=z)
     for u, L, c in zip(us, layers, ["blue", "lav", "rose"]):
         for v in L: T.ell(u, v, 0.13, 0.13, 0, fc=PAL[c][0], ec=DARK[c], lw=0.6, zorder=z + 1)
+
+def database(ax, cx, cy, s, z=5, col="lav"):
+    """stacked-disc database symbol."""
+    T = _T(ax, cx, cy, s); f, e = PAL[col][0], DARK[col]
+    for v0 in (0.12, 0.40, 0.68):
+        t = np.linspace(0, np.pi, 30)
+        body = np.vstack([np.column_stack([0.5 + 0.38 * np.cos(t[::-1]), v0 + 0.08 * np.sin(-t[::-1])]),
+                          np.column_stack([0.5 + 0.38 * np.cos(t), v0 + 0.22 - 0.08 * np.sin(t) * 0 + 0.0])])
+        T.poly([[0.12, v0], [0.88, v0], [0.88, v0 + 0.22], [0.12, v0 + 0.22]], fc=f, ec="none", zorder=z)
+        T.ell(0.5, v0, 0.76, 0.16, 0, fc=f, ec=e, lw=0.7, zorder=z)
+        T.poly([[0.12, v0], [0.88, v0], [0.88, v0 + 0.22], [0.12, v0 + 0.22]], fc=f, ec="none", zorder=z + 0.1)
+        T.line([0.12, 0.12], [v0, v0 + 0.22], color=e, lw=0.7, zorder=z + 0.2)
+        T.line([0.88, 0.88], [v0, v0 + 0.22], color=e, lw=0.7, zorder=z + 0.2)
+        T.ell(0.5, v0 + 0.22, 0.76, 0.16, 0, fc=f, ec=e, lw=0.7, zorder=z + 0.3)
