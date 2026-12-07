@@ -19,28 +19,31 @@ def chip(ax, x, y, w, h, s, color, size=7.6):
 
 # ============================================================ Fig 1 — scope of the review
 fig, ax = plt.subplots(figsize=(7.4, 4.05)); ax.set_xlim(0, 160); ax.set_ylim(0, 90); ax.axis("off")
-rbox(ax, 22, 78, 116, 8, "teal", ls=(0, (4, 2)))
+rbox(ax, 22, 78, 116, 8, "teal", ls=(0, (4, 2)), fill="white", lw=1.1)
 text(ax, 80, 82, "Extra data: environments, pedigree, correlated traits, omics, phenomics (RQ5)", size=8)
 W, Y, H = 28, 16, 54; X = [3, 34.5, 66, 97.5, 129]
-spec = [("(a) Population", "grey", ["Crops, trees, forages", "Livestock, poultry", "Aquaculture", "Phenotypes in trials", "or on farms"]),
-        ("(b) Genotypes", "blue", ["SNP array, GBS,", "sequence", "Quality control", "Imputation", "Coding 0 / 1 / 2"]),
+# white boxes with coloured borders; items sit in pale chips of the box colour
+spec = [("(a) Population", "grey", ["Crops, trees, forages", "Livestock, poultry", "Aquaculture", "Phenotypes in trials\nor on farms"]),
+        ("(b) Genotypes", "blue", ["SNP array, GBS,\nsequence", "Quality control", "Imputation", "Coding 0 / 1 / 2"]),
         ("(c) Model", "green", None),
-        ("(d) Validation", "sand", None),
-        ("(e) Selection", "rose", ["Rank candidates", "Choose parents", "Shorter generation", "interval", r"$\Delta G = i\,r\,\sigma_A / L$"])]
+        ("(d) Validation", "sand", ["Random k-fold", "CV1 / CV2 / CV0", "Forward in time", "Accuracy r, slope,\ntop-k% overlap"]),
+        ("(e) Selection", "rose", ["Rank candidates", "Choose parents", "Shorter generation\ninterval", r"$\Delta G = i\,r\,\sigma_A / L$"])]
+CH1, CH2, GAP = 5.6, 9.0, 1.7
 for (title, col, items), x in zip(spec, X):
-    rbox(ax, x, Y, W, H, col); text(ax, x + W / 2, Y + H - 4, title, size=8.2, bold=True)
+    rbox(ax, x, Y, W, H, col, fill="white", lw=1.3); text(ax, x + W / 2, Y + H - 4, title, size=8.2, bold=True)
     if items:
-        top = 21 if col in ("grey", "blue") else 16
-        for k, it in enumerate(items): text(ax, x + W / 2, Y + H - top - k * 5.6, it, size=7.9)
+        hs = [CH2 if "\n" in it else CH1 for it in items]
+        top = Y + H - (18.5 if col in ("grey", "blue") else (H - sum(hs) - GAP * 3) / 2 - 1.5)
+        for it, h in zip(items, hs):
+            chip(ax, x + 1.5, top - h, W - 3, h, it, col, size=7.3); top -= h + GAP
 # icons: (a) crops, livestock and fish; (b) DNA and genotyping array
 iy = Y + H - 12
 icons.wheat(ax, X[0] + 3.6, iy, 7.5); icons.rice(ax, X[0] + 8.8, iy, 7.5)
 icons.cow(ax, X[0] + 15.4, iy, 7.0); icons.fish(ax, X[0] + 24.8, iy, 5.6)
 icons.dna(ax, X[1] + 9.5, iy, 7.5); icons.snp_chip(ax, X[1] + 18.5, iy, 6.5)
+mtop = Y + H - (H - 4 * CH1 - 3 * GAP) / 2 - 1.5
 for (lab, c), k in zip([("GBLUP, kernels", "blue"), ("Bayesian", "sand"), ("Classical ML", "green"), ("Deep learning", "lav")], range(4)):
-    chip(ax, X[2] + 2.5, Y + H - 18 - k * 7.4, W - 5, 5.6, lab, c)
-for (lab, k) in zip(["Random k-fold", "CV1 / CV2 / CV0", "Forward in time", "Accuracy r, slope,", "top-k% overlap"], range(5)):
-    text(ax, X[3] + W / 2, Y + H - 16 - k * 5.6, lab, size=7.9)
+    chip(ax, X[2] + 1.5, mtop - CH1 - k * (CH1 + GAP), W - 3, CH1, lab, c, size=7.3)
 for i in range(4): arrow(ax, X[i] + W + 0.3, Y + H / 2, X[i + 1] - 0.3, Y + H / 2)
 for x in (X[2] + W / 2, X[3] + W / 2): arrow(ax, x, 78, x, Y + H + 0.2, style="-|>", lw=0.6)
 brace(ax, X[0], X[1] + W, 12.5, "RQ1: methods, species, traits")
