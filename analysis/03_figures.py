@@ -52,7 +52,7 @@ for x, (b, n) in enumerate(zip(bottom, n_studies)):
 ax.set_xticks(years); ax.set_xticklabels([str(y) if y % 2 == 0 else "" for y in years])
 ax.set_ylabel("Method families evaluated (study count)"); ax.set_xlim(2009.4, 2026.6); ax.grid(axis="x", visible=False)
 ax.legend(loc="upper left", ncol=1, handlelength=1.6, handleheight=1.0)
-ax.text(2026.6, bottom.max() + 6, "numbers on bars: studies published", ha="right", fontsize=7.5, style="italic")
+ax.text(2026.6, bottom.max() + 6, "numbers on bars: studies published", ha="right", fontsize=7.5)
 save(fig, P("Fig4_trends_by_family")); cnt.to_csv(os.path.join(RES, "Fig4_data_counts.csv"))
 
 # ============================================================ Fig 5 — coverage heat map

@@ -78,7 +78,7 @@ PRISMA = [
 ("", "21", "Reporting biases", "Section 4.7; Fig. S1"),
 ("", "22", "Certainty of evidence", "Section 4.7; Table 12"),
 ("Discussion", "23a--d", "Interpretation, limitations, implications", "Section 6"),
-("Other information", "24a--c", "Registration and protocol", "Section 3.1; \\textcolor{red}{[registration status]}"),
+("Other information", "24a--c", "Registration and protocol", "Section 3.1 (not registered)"),
 ("", "25", "Support", "Declarations (no funding)"),
 ("", "26", "Competing interests", "Declarations"),
 ("", "27", "Availability of data, code and other materials", "Declarations (data and code availability)"),

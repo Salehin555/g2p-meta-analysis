@@ -23,8 +23,8 @@ BLACK, AXIS, GRID = "#000000", "#444444", "#e0e0e0"
 def setup():
     plt.rcParams.update({
         "font.family": "Times New Roman", "font.size": 9,
-        "mathtext.fontset": "custom", "mathtext.rm": "Times New Roman", "mathtext.it": "Times New Roman:italic",
-        "mathtext.bf": "Times New Roman:bold", "mathtext.sf": "Times New Roman", "mathtext.default": "it",
+        "mathtext.fontset": "custom", "mathtext.rm": "Times New Roman", "mathtext.it": "Times New Roman",
+        "mathtext.bf": "Times New Roman:bold", "mathtext.sf": "Times New Roman", "mathtext.default": "regular", "font.style": "normal",
         "text.color": BLACK, "axes.labelcolor": BLACK, "xtick.color": BLACK, "ytick.color": BLACK,
         "axes.edgecolor": BLACK, "axes.linewidth": 0.7, "xtick.major.width": 0.6, "ytick.major.width": 0.6,
         "xtick.major.size": 3, "ytick.major.size": 3, "axes.spines.top": False, "axes.spines.right": False,
@@ -42,7 +42,7 @@ def rbox(ax, x, y, w, h, color="blue", lw=0.9, rounding=0.6, fill=None, edge=Non
                                 fc=fill or f, ec=edge or e, ls=ls, zorder=z))
 
 def text(ax, x, y, s, size=8.5, bold=False, italic=False, ha="center", va="center", **kw):
-    ax.text(x, y, s, fontsize=size, fontweight="bold" if bold else "normal", style="italic" if italic else "normal",
+    ax.text(x, y, s, fontsize=size, fontweight="bold" if bold else "normal", style="normal",
             ha=ha, va=va, color=BLACK, linespacing=1.25, **kw)
 
 def arrow(ax, x1, y1, x2, y2, lw=0.8, color=BLACK, style="-|>", ms=7):
