@@ -4,6 +4,7 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from figstyle import PAL, DARK, setup, save, rbox, text, arrow, BLACK
+import icons
 setup()
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIG = os.path.join(BASE, "analysis", "figures")
@@ -17,10 +18,10 @@ def chip(ax, x, y, w, h, s, color, size=7.6):
     rbox(ax, x, y, w, h, color, lw=0.7, rounding=0.4); text(ax, x + w / 2, y + h / 2, s, size=size)
 
 # ============================================================ Fig 1 — scope of the review
-fig, ax = plt.subplots(figsize=(7.4, 3.6)); ax.set_xlim(0, 160); ax.set_ylim(0, 80); ax.axis("off")
-rbox(ax, 22, 68, 116, 8, "teal", ls=(0, (4, 2)))
-text(ax, 80, 72, "Extra data: environments, pedigree, correlated traits, omics, phenomics (RQ5)", size=8)
-W, Y, H = 28, 16, 44; X = [3, 34.5, 66, 97.5, 129]
+fig, ax = plt.subplots(figsize=(7.4, 4.05)); ax.set_xlim(0, 160); ax.set_ylim(0, 90); ax.axis("off")
+rbox(ax, 22, 78, 116, 8, "teal", ls=(0, (4, 2)))
+text(ax, 80, 82, "Extra data: environments, pedigree, correlated traits, omics, phenomics (RQ5)", size=8)
+W, Y, H = 28, 16, 54; X = [3, 34.5, 66, 97.5, 129]
 spec = [("(a) Population", "grey", ["Crops, trees, forages", "Livestock, poultry", "Aquaculture", "Phenotypes in trials", "or on farms"]),
         ("(b) Genotypes", "blue", ["SNP array, GBS,", "sequence", "Quality control", "Imputation", "Coding 0 / 1 / 2"]),
         ("(c) Model", "green", None),
@@ -29,14 +30,19 @@ spec = [("(a) Population", "grey", ["Crops, trees, forages", "Livestock, poultry
 for (title, col, items), x in zip(spec, X):
     rbox(ax, x, Y, W, H, col); text(ax, x + W / 2, Y + H - 4, title, size=8.2, bold=True)
     if items:
-        for k, it in enumerate(items): text(ax, x + W / 2, Y + H - 11 - k * 5.6, it, size=7.9)
+        top = 21 if col in ("grey", "blue") else 16
+        for k, it in enumerate(items): text(ax, x + W / 2, Y + H - top - k * 5.6, it, size=7.9)
+# icons: (a) crops, livestock and fish; (b) DNA and genotyping array
+iy = Y + H - 12
+icons.wheat(ax, X[0] + 3.6, iy, 7.5); icons.rice(ax, X[0] + 8.8, iy, 7.5)
+icons.cow(ax, X[0] + 15.4, iy, 7.0); icons.fish(ax, X[0] + 24.8, iy, 5.6)
+icons.dna(ax, X[1] + 9.5, iy, 7.5); icons.snp_chip(ax, X[1] + 18.5, iy, 6.5)
 for (lab, c), k in zip([("GBLUP, kernels", "blue"), ("Bayesian", "sand"), ("Classical ML", "green"), ("Deep learning", "lav")], range(4)):
-    chip(ax, X[2] + 2.5, Y + H - 13 - k * 7.4, W - 5, 5.6, lab, c)
+    chip(ax, X[2] + 2.5, Y + H - 18 - k * 7.4, W - 5, 5.6, lab, c)
 for (lab, k) in zip(["Random k-fold", "CV1 / CV2 / CV0", "Forward in time", "Accuracy r, slope,", "top-k% overlap"], range(5)):
-    text(ax, X[3] + W / 2, Y + H - 11 - k * 5.6, lab, size=7.9)
+    text(ax, X[3] + W / 2, Y + H - 16 - k * 5.6, lab, size=7.9)
 for i in range(4): arrow(ax, X[i] + W + 0.3, Y + H / 2, X[i + 1] - 0.3, Y + H / 2)
-for x in (X[2] + W / 2, X[3] + W / 2): arrow(ax, x, 68, x, Y + H + 0.2, style="-|>", lw=0.6)
-ax.plot([80 - 0, 80], [68, 68], color=BLACK)
+for x in (X[2] + W / 2, X[3] + W / 2): arrow(ax, x, 78, x, Y + H + 0.2, style="-|>", lw=0.6)
 brace(ax, X[0], X[1] + W, 12.5, "RQ1: methods, species, traits")
 brace(ax, X[2], X[2] + W, 12.5, "RQ2–3: gain vs GBLUP")
 brace(ax, X[3], X[3] + W, 12.5, "RQ4: evaluation")

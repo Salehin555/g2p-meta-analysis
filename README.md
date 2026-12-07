@@ -32,6 +32,7 @@ python analysis/03_figures.py            # Figs 4-8, S1-S2
 python analysis/04_prisma.py             # Fig 3 (PRISMA 2020)
 python analysis/05_schematics.py         # Figs 1, 2, 9
 python analysis/06_extra_moderators.py   # paper type as moderator
+python analysis/07_graphical_abstract.py  # graphical abstract (vector icons from icons.py)
 python analysis/test_metalib.py          # simulation check of the meta-analysis engine
 Rscript analysis/meta_analysis.R         # metafor + clubSandwich (CR2) cross-check
 ```
